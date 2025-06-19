@@ -96,4 +96,24 @@ public class GetValueHelper {
         return driver.getCurrentUrl();
     }
 
+    /**
+     * <b>getValueInputField()</b>
+     * used to get the value input field
+     *
+     * @since 1.5.1
+     */
+    public static String getValueInputField(String idInputField) {
+        return GetValueHelper.getValueElement("//input[contains(@id, '" + idInputField + "')]");
+    }
+
+    /**
+     * <b>getValueTextArea()</b>
+     * used to get the value text area
+     *
+     * @since 1.5.1
+     */
+    public static String getValueTextArea(String idTextArea) {
+        return GetValueHelper.getValueElement("//textarea[contains(@id, '" + idTextArea + "')]");
+    }
+
 }
