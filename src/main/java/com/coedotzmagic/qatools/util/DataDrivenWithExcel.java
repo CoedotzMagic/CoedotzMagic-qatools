@@ -31,11 +31,7 @@ public class DataDrivenWithExcel {
      */
     public static List<Map<String, String>> readTestDataFromExcel(String filePath, String sheetName) {
         try {
-            String pathFolderTestdata = System.getProperty(USER_DIR) + File.separator + "DataDriven";
-            new File(pathFolderTestdata).mkdirs();
-            String getFilePath = pathFolderTestdata + File.separator + filePath;
-
-            FileInputStream fis = new FileInputStream(getFilePath);
+            FileInputStream fis = new FileInputStream(filePath);
             Workbook workbook = new XSSFWorkbook(fis);
             Sheet sheet = workbook.getSheet(sheetName);
 
