@@ -1,14 +1,13 @@
 package com.coedotzmagic.qatools.util;
 
-import com.coedotzmagic.qatools.failurehandling.FailureHandlingHelper;
-import com.coedotzmagic.qatools.failurehandling.TellMeWhy;
+import java.time.Duration;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
-
-import java.time.Duration;
+import com.coedotzmagic.qatools.failurehandling.TellMeWhy;
+import com.coedotzmagic.qatools.failurehandling.FailureHandlingHelper;
 
 /*
  * write by Coedotz
@@ -22,9 +21,9 @@ public class GetValueHelper {
      * <b>getTextElement()</b>
      * used to get text on an element
      *
-     * <br><br>
+     * @param xpath navigation xpath to the component section
      *
-     * @param xpath
+     * @return text from element
      *
      * @since 1.1
      */
@@ -47,9 +46,8 @@ public class GetValueHelper {
      * <b>getValueElement()</b>
      * used to get the value of an element
      *
-     * <br><br>
-     *
-     * @param xpath
+     * @param xpath navigation xpath to the component section
+     * @return value from element
      *
      * @since 1.1
      */
@@ -72,7 +70,7 @@ public class GetValueHelper {
      * <b>getTitlePage()</b>
      * used to get the page title
      *
-     * <br><br>
+     * @return title page
      *
      * @since 1.1
      */
@@ -86,7 +84,7 @@ public class GetValueHelper {
      * <b>getCurrentUrlPage()</b>
      * used to get the current url page
      *
-     * <br><br>
+     * @return url page
      *
      * @since 1.3.2
      */
@@ -100,6 +98,8 @@ public class GetValueHelper {
      * <b>getValueInputField()</b>
      * used to get the value input field
      *
+     * @return value inputfield
+     *
      * @since 1.5.1
      */
     public static String getValueInputField(String idInputField) {
@@ -109,6 +109,8 @@ public class GetValueHelper {
     /**
      * <b>getValueTextArea()</b>
      * used to get the value text area
+     *
+     * @return value text area
      *
      * @since 1.5.1
      */

@@ -1,14 +1,13 @@
 package com.coedotzmagic.qatools.util;
 
-import com.coedotzmagic.qatools.failurehandling.FailureHandlingHelper;
-import com.coedotzmagic.qatools.failurehandling.TellMeWhy;
+import java.time.Duration;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
-
-import java.time.Duration;
+import com.coedotzmagic.qatools.failurehandling.TellMeWhy;
+import com.coedotzmagic.qatools.failurehandling.FailureHandlingHelper;
 
 /*
  * write by Coedotz
@@ -23,9 +22,7 @@ public class VerifyValueHelper {
      * <b>VerifyTitlePage()</b>
      * used to verify page title
      *
-     * <br><br>
-     *
-     * @param expect
+     * @param expect expected value/text results
      *
      * @since 1.1
      */
@@ -45,10 +42,8 @@ public class VerifyValueHelper {
      * <b>VerifyValueElement()</b>
      * used to verify the value of an element
      *
-     * <br><br>
-     *
-     * @param xpath
-     * @param expect
+     * @param xpath navigation xpath to the component section
+     * @param expect expected value/text results
      *
      * @since 1.1
      */
@@ -79,10 +74,8 @@ public class VerifyValueHelper {
      * <b>VerifyTextElement()</b>
      * used to verify text on elements
      *
-     * <br><br>
-     *
-     * @param xpath
-     * @param expect
+     * @param xpath navigation xpath to the component section
+     * @param expect expected value/text results
      *
      * @since 1.1
      */
@@ -112,8 +105,6 @@ public class VerifyValueHelper {
      * <b>VerifyMatchTextorValue()</b>
      * used to verify match text or value between input and expect
      *
-     * <br><br>
-     *
      * @since 1.4.0
      */
     public static void VerifyMatchTextorValue(String input, String expect) {
@@ -130,7 +121,7 @@ public class VerifyValueHelper {
      * <b>GetResultVerify()</b>
      * used to get result verify (true/false)
      *
-     * <br><br>
+     * @return boolean, if true (verify success), if false (verify failed)
      *
      * @since 1.4.0
      */

@@ -1,13 +1,5 @@
 package com.coedotzmagic.qatools.util;
 
-import com.coedotzmagic.qatools.failurehandling.FailureHandlingHelper;
-import com.coedotzmagic.qatools.failurehandling.TellMeWhy;
-import org.openqa.selenium.By;
-import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.WebElement;
-import org.openqa.selenium.support.ui.ExpectedConditions;
-import org.openqa.selenium.support.ui.WebDriverWait;
-
 import java.awt.*;
 import java.awt.datatransfer.Clipboard;
 import java.awt.datatransfer.DataFlavor;
@@ -17,6 +9,13 @@ import java.time.Duration;
 import java.util.List;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
+import com.coedotzmagic.qatools.failurehandling.FailureHandlingHelper;
+import com.coedotzmagic.qatools.failurehandling.TellMeWhy;
 
 /*
  * write by Coedotz
@@ -34,10 +33,9 @@ public class TextUtil {
      * there is a word that matches the one in the list, if there is, it will be output, so later in the list there is
      * data "MAGIC" well later the output will be "MAGIC" because in the target text there is the word "MAGIC"
      *
-     *<br><br>
-     *
-     * @param targetText
-     * @param listToSearch
+     * @param targetText the text to search for
+     * @param listToSearch the reference data from the list that matches targetText
+     * @return returns the value in the form of a string of extracted text.
      *
      * @since 1.0
      */
@@ -59,10 +57,9 @@ public class TextUtil {
      * used to perform text extraction based on the text we want
      * for example, the text "COEDOTZ ITA 12 SOFT 4 SKYYLUVIE and we want the word COEDOTZ only, the output will be "COEDOTZ"
      *
-     * <br><br>
-     *
-     * @param targetText
-     * @param textIWant
+     * @param targetText the text to search for
+     * @param textIWant the desired text that matches targetText
+     * @return returns the value in the form of a string of extracted text.
      *
      * @since 1.0
      */
@@ -92,6 +89,8 @@ public class TextUtil {
      * <b>getClipboardContent()</b>
      * used to perform copying and retrieving text from browser external clipboard
      *
+     * @return gets the copied text or the text that has been copied to the clipboard
+     *
      * @since 1.1
      */
     public static String getClipboardContent() {
@@ -113,10 +112,8 @@ public class TextUtil {
      * <b>InputTextField()</b>
      * used to perform regular text input
      *
-     * <br><br>
-     *
-     * @param id
-     * @param text
+     * @param id The input element's ID (id, name, or class) can be seen in the inspect element.
+     * @param text The text to be entered.
      *
      * @since 1.1
      */
@@ -139,9 +136,7 @@ public class TextUtil {
      * <b>ClearInputfield()</b>
      * used to delete input in the input field
      *
-     * <br><br>
-     *
-     * @param id
+     * @param id the id of the input element (id, name or class) can be seen in inspect element
      *
      * @since 1.2
      */
@@ -162,7 +157,7 @@ public class TextUtil {
      * <b>CapitalizedString()</b>
      * used to make text capitalized
      *
-     * <br><br>
+     * @return text capitalized, like coedotz = Coedotz
      *
      * @since 1.4.0
      */
@@ -179,7 +174,7 @@ public class TextUtil {
      * <b>CamelCaseString()</b>
      * used to make text camel case
      *
-     * <br><br>
+     * @return text capitalized, like coedotz magic = Coedotz Magic
      *
      * @since 1.4.0
      */

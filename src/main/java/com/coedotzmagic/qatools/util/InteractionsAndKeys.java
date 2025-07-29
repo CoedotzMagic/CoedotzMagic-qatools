@@ -1,7 +1,8 @@
 package com.coedotzmagic.qatools.util;
 
-import com.coedotzmagic.qatools.failurehandling.FailureHandlingHelper;
-import com.coedotzmagic.qatools.failurehandling.TellMeWhy;
+import java.awt.*;
+import java.awt.event.*;
+import java.time.Duration;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
@@ -9,10 +10,8 @@ import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.interactions.WheelInput;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
-
-import java.awt.*;
-import java.awt.event.*;
-import java.time.Duration;
+import com.coedotzmagic.qatools.failurehandling.FailureHandlingHelper;
+import com.coedotzmagic.qatools.failurehandling.TellMeWhy;
 
 /*
  * write by Coedotz
@@ -25,8 +24,6 @@ public class InteractionsAndKeys {
     /**
      * <b>CombinationCTRLF()</b>
      * used to perform the CTRL+F (Find) command
-     *
-     * <br><br>
      *
      * @since 1.0
      */
@@ -42,8 +39,6 @@ public class InteractionsAndKeys {
      * <b>CombinationCTRLV()</b>
      * used to perform the CTRL+V (Paste) command
      *
-     * <br><br>
-     *
      * @since 1.0
      */
     public static void CombinationCTRLV() throws AWTException {
@@ -57,8 +52,6 @@ public class InteractionsAndKeys {
     /**
      * <b>CombinationCTRLC()</b>
      * used to perform the CTRL+C (Copy) command
-     *
-     * <br><br>
      *
      * @since 1.0
      */
@@ -74,8 +67,6 @@ public class InteractionsAndKeys {
      * <b>CombinationENTER()</b>
      * used to perform the ENTER command
      *
-     * <br><br>
-     *
      * @since 1.0
      */
     public static void CombinationENTER() throws AWTException {
@@ -87,8 +78,6 @@ public class InteractionsAndKeys {
     /**
      * <b>CombinationESC()</b>
      * used to perform the ESC command
-     *
-     * <br><br>
      *
      * @since 1.1
      */
@@ -102,9 +91,7 @@ public class InteractionsAndKeys {
      * <b>ScrollToElement()</b>
      * used to scroll to the desired element
      *
-     * <br><br>
-     *
-     * @param element
+     * @param element web element
      *
      * @since 1.1
      */
@@ -124,10 +111,8 @@ public class InteractionsAndKeys {
      * <b>ScrollByDistance()</b>
      * used to scroll to the desired distance
      *
-     * <br><br>
-     *
-     * @param x
-     * @param y
+     * @param x scroll horizontal
+     * @param y scroll down distance (eg 20 for down or -20 for up)
      *
      * @since 1.1
      */
@@ -151,9 +136,7 @@ public class InteractionsAndKeys {
      * <b>MouseOverCurrentComponents()</b>
      * used to mouse over and hold in current components
      *
-     * <br><br>
-     *
-     * @param element
+     * @param element web element
      *
      * @since 1.3
      */
@@ -175,11 +158,9 @@ public class InteractionsAndKeys {
      * <b>ScrollThePage()</b>
      * used to doing wheel scroll in all page
      *
-     * <br><br>
-     *
-     * @param idElement
-     * @param y
-     * @param isMutipleScroll
+     * @param idElement The element ID on the page (ID, name or class) can be seen in inspect element
+     * @param y scroll down distance (eg 20 for down or -20 for up)
+     * @param isMutipleScroll if true, will doing mutiple scroll, if false, doing once scroll when call more 1 this method
      *
      * @since 1.3.2
      */
@@ -207,7 +188,7 @@ public class InteractionsAndKeys {
      * <b>ScrollToElementXPath()</b>
      * used to direct to the desired component
      *
-     * @param xpath
+     * @param xpath navigation xpath to the component section
      *
      * @since 1.5.0
      */

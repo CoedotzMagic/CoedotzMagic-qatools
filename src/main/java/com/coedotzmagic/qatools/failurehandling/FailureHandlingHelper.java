@@ -12,9 +12,7 @@ public class FailureHandlingHelper {
      * <b>CloseBrowserWhenError()</b>
      * Used to provide behavior if an error occurs then the browser will exit.
      *
-     * <br><br>
-     *
-     * @param close
+     * @param close if true, when error browser will close, if false, browser dont close when error
      *
      * @since 1.0
      */
@@ -26,9 +24,7 @@ public class FailureHandlingHelper {
      * <b>SetTimeoutWait()</b>
      * Used to set timeout when waiting time for get the element visible
      *
-     * <br><br>
-     *
-     * @param seconds
+     * @param seconds timeout in second
      *
      * @since 1.2
      */
@@ -44,8 +40,6 @@ public class FailureHandlingHelper {
      * <b>GetTimeoutWait()</b>
      * Used to get timeout when waiting time for WebDriverWait
      *
-     * <br><br>
-     *
      * @since 1.2
      */
     public static int GetTimeoutWait() {
@@ -56,9 +50,7 @@ public class FailureHandlingHelper {
      * <b>ContinueOnError()</b>
      * Used to provide behavior if an error occurs then the automation will skip error and handling exception.
      *
-     * <br><br>
-     *
-     * @param skipErr
+     * @param skipErr if true, when error will continue, if false, when error will stop automation
      *
      * @since 1.3
      */
@@ -69,8 +61,6 @@ public class FailureHandlingHelper {
     /**
      * <b>ShowMsgError()</b>
      * used to show specific error message
-     *
-     * <br><br>
      *
      * @since 1.4.1
      */

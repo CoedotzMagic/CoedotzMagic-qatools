@@ -1,11 +1,10 @@
 package com.coedotzmagic.qatools.util;
 
-import com.coedotzmagic.qatools.QATools;
-import com.coedotzmagic.qatools.failurehandling.TellMeWhy;
-import org.openqa.selenium.*;
-
 import java.util.ArrayList;
 import java.util.List;
+import org.openqa.selenium.*;
+import com.coedotzmagic.qatools.QATools;
+import com.coedotzmagic.qatools.failurehandling.TellMeWhy;
 
 /*
  * write by Coedotz
@@ -20,9 +19,7 @@ public class BrowserHelper {
      * for example we want to check whether the Google site is active or not in the browser tab or other tabs
      * if active it will return the value "Tab Found" if not "Tab Not Found"
      *
-     * <br><br>
-     *
-     * @param targetUrl
+     * @param targetUrl desired url
      *
      * @since 1.0
      */
@@ -78,9 +75,7 @@ public class BrowserHelper {
      * used to help open a new browser
      * with the specified url
      *
-     * <br><br>
-     *
-     * @param url
+     * @param url desired url
      *
      * @since 1.1
      */
@@ -101,9 +96,7 @@ public class BrowserHelper {
      * is used to help create new tabs
      * with the specified url
      *
-     * <br><br>
-     *
-     * @param url
+     * @param url desired url
      *
      * @since 1.0
      */
@@ -125,9 +118,7 @@ public class BrowserHelper {
      * is used to navigate to site
      * with the specified url
      *
-     * <br><br>
-     *
-     * @param url
+     * @param url desired url
      *
      * @since 1.3
      */
@@ -143,8 +134,6 @@ public class BrowserHelper {
     /**
      * <b>RefreshPage()</b>
      * is used refresh the page
-     *
-     * <br><br>
      *
      * @since 1.3
      */

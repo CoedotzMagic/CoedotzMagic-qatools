@@ -19,9 +19,8 @@ public class DriverHelper {
      * <b>SetWebDriver()</b>
      * used to set/determine the webdriver used
      *
-     * <br><br>
+     * @param setDriver webdriver
      *
-     * @param setDriver
      * @since 1.1
      */
     public static void SetWebDriver(WebDriver setDriver) {
@@ -30,9 +29,7 @@ public class DriverHelper {
 
     /**
      * <b>GetWebDriver()</b>
-     * used to get the webdriver used
-     *
-     * <br><br>
+     * used to get the web driver used
      *
      * @since 1.1
      */
@@ -47,10 +44,8 @@ public class DriverHelper {
      * <b>SetCallBrowserFromUs()</b>
      * Used to provide browser calling behavior from QA Tools
      *
-     * <br><br>
-     *
-     * @param isActive
-     * @param browser
+     * @param isActive is active using another browser, if false, using browser default (chrome)
+     * @param browser desired browser
      *
      * @since 1.1
      */
@@ -59,23 +54,14 @@ public class DriverHelper {
         if(isActive) {
             assert browser != null;
             if (!browser.equalsIgnoreCase("")) {
-                switch (browser.toUpperCase()) {
-                    case "CHROME":
-                        driverFromUS = new ChromeDriver();
-                        break;
-                    case "FIREFOX":
-                        driverFromUS = new FirefoxDriver();
-                        break;
-                    case "EDGE":
-                        driverFromUS = new EdgeDriver();
-                        break;
-                    case "IE":
-                        driverFromUS = new InternetExplorerDriver();
-                        break;
-                    case "SAFARI":
-                        driverFromUS = new SafariDriver();
-                        break;
-                }
+                driverFromUS = switch (browser.toUpperCase()) {
+                    case "CHROME" -> new ChromeDriver();
+                    case "FIREFOX" -> new FirefoxDriver();
+                    case "EDGE" -> new EdgeDriver();
+                    case "IE" -> new InternetExplorerDriver();
+                    case "SAFARI" -> new SafariDriver();
+                    default -> driverFromUS;
+                };
             } else {
                 driverFromUS = new ChromeDriver();
             }

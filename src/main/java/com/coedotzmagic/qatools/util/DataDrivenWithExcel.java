@@ -1,17 +1,13 @@
 package com.coedotzmagic.qatools.util;
 
-import java.io.File;
 import java.io.FileInputStream;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-
-import com.coedotzmagic.qatools.failurehandling.TellMeWhy;
 import org.apache.poi.ss.usermodel.*;
 import org.apache.poi.xssf.usermodel.XSSFWorkbook;
-
-import static com.coedotzmagic.qatools.integration.ScreenRecordingHelper.USER_DIR;
+import com.coedotzmagic.qatools.failurehandling.TellMeWhy;
 
 /*
  * write by Coedotz
@@ -24,8 +20,9 @@ public class DataDrivenWithExcel {
      * <b>readTestDataFromExcel</b>
      * used to read data and contents from excel files
      *
-     * @param filePath
-     * @param sheetName
+     * @param filePath file path directory target excel
+     * @param sheetName sheet name in excel
+     * @return returns a value in the form of a list containing each data from the selected Excel file column.
      *
      * @since 1.1
      */

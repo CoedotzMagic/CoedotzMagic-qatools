@@ -6,7 +6,6 @@ import org.apache.commons.io.FileUtils;
 import org.openqa.selenium.*;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
-
 import com.coedotzmagic.qatools.integration.ScreenRecordingHelper;
 import com.coedotzmagic.qatools.failurehandling.FailureHandlingHelper;
 import com.coedotzmagic.qatools.failurehandling.TellMeWhy;
@@ -43,9 +42,7 @@ public class CaptureEvidence {
      * <b>takeScreenshot()</b>
      * used to take screenshots
      *
-     * <br><br>
-     *
-     * @param folderName
+     * @param folderName desired folder name
      *
      * @since 1.0
      */
@@ -89,10 +86,8 @@ public class CaptureEvidence {
      * <b>TakeScreenshotSpecificPath()</b>
      * used to take screenshots of specific parts
      *
-     * <br><br>
-     *
-     * @param folderName
-     * @param xpath
+     * @param folderName desired folder name
+     * @param xpath navigation xpath to the component section
      *
      * @since 1.1
      */

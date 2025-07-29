@@ -19,6 +19,8 @@ public class DateTime {
      * <b>getDateTime()</b>
      * used to get today's Date and Time
      *
+     * @return Date Time in String
+     *
      * @since 1.0
      */
     public static String getDateTime() {
@@ -34,6 +36,8 @@ public class DateTime {
      * <b>getCurrentYear()</b>
      * used to get current year
      *
+     * @return Year in String
+     *
      * @since 1.5.0
      */
     public static String getCurrentYear() {
@@ -43,6 +47,8 @@ public class DateTime {
     /**
      * <b>getCurrentMonth()</b>
      * used to get current month
+     *
+     * @return Month in String
      *
      * @since 1.5.0
      */
@@ -54,6 +60,8 @@ public class DateTime {
      * <b>getCurrentDay()</b>
      * used to get current day
      *
+     * @return Day in String
+     *
      * @since 1.5.0
      */
     public static String getCurrentDay() {
@@ -63,6 +71,8 @@ public class DateTime {
     /**
      * <b>getCurrentHour()</b>
      * used to get current hour
+     *
+     * @return Hour in String
      *
      * @since 1.5.0
      */
@@ -74,6 +84,8 @@ public class DateTime {
      * <b>getCurrentMinute()</b>
      * used to get current minute
      *
+     * @return Minute in String
+     *
      * @since 1.5.0
      */
     public static String getCurrentMinute() {
@@ -82,6 +94,8 @@ public class DateTime {
     /**
      * <b>getCurrentSecond()</b>
      * used to get current second
+     *
+     * @return Second in String
      *
      * @since 1.5.0
      */
@@ -92,6 +106,8 @@ public class DateTime {
     /**
      * <b>getCurrentDateTimeParts()</b>
      * used to get today's Date and Time separate & specific
+     *
+     * @return specific date and time in map
      *
      * @since 1.5.0
      */
