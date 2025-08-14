@@ -1,11 +1,10 @@
 package com.coedotzmagic.qatools.failurehandling;
 
 import java.util.Map;
-
+import org.openqa.selenium.WebDriver;
 import com.coedotzmagic.qatools.util.CaptureEvidence;
 import com.coedotzmagic.qatools.util.DateTime;
 import com.coedotzmagic.qatools.util.DriverHelper;
-import org.openqa.selenium.WebDriver;
 
 /*
  * write by Coedotz
@@ -25,6 +24,7 @@ public class TellMeWhy {
     public static final String UNABLE_TO = "Unable to ";
     public static final String UNABLE_EXTRACT_CAPTCHA = "Failed extract captcha, use manual, we hold automation 8s before continue automation.";
     public static final String NOT_FOUND_ELEMENT = "Ahhh, unable located element what you want, sorry.";
+    public static final String NOT_FOUND_DROPDOWN_VALUE = "The Value in Dropdown not found, please insert value which is in the dropdown. Your input is: ";
     public static final String NOT_FOUND_OCR_TESSDATA = "'tessdata' folder is not in this root project! Put 'tessdata' folder into this root project and can be downloaded from: https://github.com/CoedotzMagic/tessdata";
     public static final String FAILED_READ_EXCEL = "Could not read the Excel sheet : ";
     public static final String FAILED_TO_VERIFY = "Failed to Verify, Expect value: ";
