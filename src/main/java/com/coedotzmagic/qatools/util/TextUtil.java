@@ -5,16 +5,12 @@ import java.awt.datatransfer.Clipboard;
 import java.awt.datatransfer.DataFlavor;
 import java.awt.datatransfer.StringSelection;
 import java.awt.datatransfer.Transferable;
-import java.time.Duration;
 import java.util.List;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import org.openqa.selenium.By;
-import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
-import org.openqa.selenium.support.ui.WebDriverWait;
-import com.coedotzmagic.qatools.failurehandling.FailureHandlingHelper;
 import com.coedotzmagic.qatools.failurehandling.TellMeWhy;
 
 /*
@@ -90,7 +86,6 @@ public class TextUtil {
      * used to perform copying and retrieving text from browser external clipboard
      *
      * @return gets the copied text or the text that has been copied to the clipboard
-     *
      * @since 1.1
      */
     public static String getClipboardContent() {
@@ -116,13 +111,11 @@ public class TextUtil {
      * @param text The text to be entered.
      *
      * @since 1.1
+     * @deprecated move to package components class InputField with better & safe operation
      */
     public static void InputTextField(String id, String text) {
-        WebDriver driver = DriverHelper.GetWebDriver();
-        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(FailureHandlingHelper.GetTimeoutWait()));
         try {
-            assert driver != null;
-            element = wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath("//input[contains(@id, '" + id + "') or contains(@name, '" + id + "') or contains(@class, '" + id + "')]")));
+            element = DriverHelper.GetDriverWait().until(ExpectedConditions.visibilityOfElementLocated(By.xpath("//input[contains(@id, '" + id + "') or contains(@name, '" + id + "') or contains(@class, '" + id + "')]")));
             ElementHelper.currentElement = element;
             element.clear();
             element.sendKeys(text);
@@ -139,12 +132,11 @@ public class TextUtil {
      * @param id the id of the input element (id, name or class) can be seen in inspect element
      *
      * @since 1.2
+     * @deprecated move to package components class InputField with better & safe operation
      */
     public static void ClearInputfield (String id) {
-        WebDriver driver = DriverHelper.GetWebDriver();
-        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(FailureHandlingHelper.GetTimeoutWait()));
         try {
-            element = wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath("//input[contains(@id, '" + id + "') or contains(@name, '" + id + "') or contains(@class, '" + id + "')]")));
+            element = DriverHelper.GetDriverWait().until(ExpectedConditions.visibilityOfElementLocated(By.xpath("//input[contains(@id, '" + id + "') or contains(@name, '" + id + "') or contains(@class, '" + id + "')]")));
             ElementHelper.currentElement = element;
             element.clear();
         } catch (Exception e) {
