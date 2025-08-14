@@ -2,15 +2,11 @@ package com.coedotzmagic.qatools.util;
 
 import java.awt.*;
 import java.awt.event.*;
-import java.time.Duration;
 import org.openqa.selenium.By;
-import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.interactions.WheelInput;
 import org.openqa.selenium.support.ui.ExpectedConditions;
-import org.openqa.selenium.support.ui.WebDriverWait;
-import com.coedotzmagic.qatools.failurehandling.FailureHandlingHelper;
 import com.coedotzmagic.qatools.failurehandling.TellMeWhy;
 
 /*
@@ -96,11 +92,9 @@ public class InteractionsAndKeys {
      * @since 1.1
      */
     public static void ScrollToElement(WebElement element) {
-        WebDriver driver = DriverHelper.GetWebDriver();
         try {
-            assert driver != null;
             ElementHelper.currentElement = element;
-            new Actions(driver).scrollToElement(element).perform();
+            new Actions(DriverHelper.GetWebDriver()).scrollToElement(element).perform();
         } catch (Exception e) {
             TellMeWhy.getPrintMsgErrActive(e);
             new TellMeWhy("e", TellMeWhy.getTraceInfo(Thread.currentThread().getStackTrace()), TellMeWhy.UNABLE_TO + "Scroll Element.");
@@ -117,18 +111,11 @@ public class InteractionsAndKeys {
      * @since 1.1
      */
     public static void ScrollByDistance(int x, int y) {
-        WebDriver driver = DriverHelper.GetWebDriver();
         try {
-            assert driver != null;
-            try {
-                new Actions(driver).scrollByAmount(x, y).perform();
-            } catch (Exception e1) {
-                TellMeWhy.getPrintMsgErrActive(e1);
-                new TellMeWhy("e", TellMeWhy.getTraceInfo(Thread.currentThread().getStackTrace()), TellMeWhy.UNABLE_TO + "Scroll Element.");
-            }
-        } catch (Exception e2) {
-            TellMeWhy.getPrintMsgErrActive(e2);
-            new TellMeWhy("e", TellMeWhy.getTraceInfo(Thread.currentThread().getStackTrace()), TellMeWhy.INVALID_NUMBER);
+            new Actions(DriverHelper.GetWebDriver()).scrollByAmount(x, y).perform();
+        } catch (Exception e) {
+            TellMeWhy.getPrintMsgErrActive(e);
+            new TellMeWhy("e", TellMeWhy.getTraceInfo(Thread.currentThread().getStackTrace()), TellMeWhy.UNABLE_TO + "Scroll Element.");
         }
     }
 
@@ -141,10 +128,9 @@ public class InteractionsAndKeys {
      * @since 1.3
      */
     public static void MouseOverCurrentComponents(WebElement element) {
-        WebDriver driver = DriverHelper.GetWebDriver();
-        ElementHelper.currentElement = element;
         try {
-            Actions actions = new Actions(driver);
+            ElementHelper.currentElement = element;
+            Actions actions = new Actions(DriverHelper.GetWebDriver());
             actions.moveToElement(element)
                     .clickAndHold()
                     .perform();
@@ -165,14 +151,12 @@ public class InteractionsAndKeys {
      * @since 1.3.2
      */
     public static void ScrollThePage(String idElement, int y, boolean isMutipleScroll) {
-        WebDriver driver = DriverHelper.GetWebDriver();
-        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(FailureHandlingHelper.GetTimeoutWait()));
         try {
             if (!hasScrolled.get()) {
-                WebElement element = wait.until(ExpectedConditions.visibilityOfElementLocated(By.id(idElement)));
+                WebElement element = DriverHelper.GetDriverWait().until(ExpectedConditions.visibilityOfElementLocated(By.id(idElement)));
                 com.coedotzmagic.qatools.util.ElementHelper.currentElement = element;
                 WheelInput.ScrollOrigin scrollOrigin = WheelInput.ScrollOrigin.fromElement(element);
-                new Actions(driver)
+                new Actions(DriverHelper.GetWebDriver())
                         .scrollFromOrigin(scrollOrigin, 0, y)
                         .perform();
 
@@ -194,8 +178,7 @@ public class InteractionsAndKeys {
      */
     public static void ScrollToElementXPath(String xpath) {
         try {
-            WebDriverWait wait = new WebDriverWait(DriverHelper.GetWebDriver(), Duration.ofSeconds(FailureHandlingHelper.GetTimeoutWait()));
-            WebElement element = wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath(xpath)));
+            WebElement element = DriverHelper.GetDriverWait().until(ExpectedConditions.visibilityOfElementLocated(By.xpath(xpath)));
             new Actions(DriverHelper.GetWebDriver())
                     .scrollToElement(element)
                     .perform();
