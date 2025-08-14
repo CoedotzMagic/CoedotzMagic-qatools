@@ -24,13 +24,12 @@ public class BrowserHelper {
      * @since 1.0
      */
     public static boolean checkTabBrowser(String targetUrl) {
-        WebDriver driver = DriverHelper.GetWebDriver();
         try {
             String jsCodeNumberWindows = "return window.top.frames.length;";
             JavascriptExecutor jsExecutor = (JavascriptExecutor) DriverHelper.GetWebDriver();
             jsExecutor.executeScript(jsCodeNumberWindows);
             int numberOfOpenWindows = DriverHelper.GetWebDriver().getWindowHandles().size();
-            List<String> windowHandles = new ArrayList<>(driver.getWindowHandles());
+            List<String> windowHandles = new ArrayList<>(DriverHelper.GetWebDriver().getWindowHandles());
             String tabHandle;
 
             // jalankan javascript untuk mendapatkan url sekarang dari masing2 tab
@@ -38,7 +37,7 @@ public class BrowserHelper {
             for (int i = 0; i < numberOfOpenWindows; i++) {
                 // arahkan tab ke target
                 tabHandle = windowHandles.get(i);
-                driver.switchTo().window(tabHandle);
+                DriverHelper.GetWebDriver().switchTo().window(tabHandle);
 
                 // jalankan javascript untuk mendapatkan url root saat ini
                 String jsCode = "return window.top.location.href;";
@@ -60,7 +59,7 @@ public class BrowserHelper {
 
             // Arahkan ke tab sebelumnya
             tabHandle = windowHandles.iterator().next();
-            driver.switchTo().window(tabHandle);
+            DriverHelper.GetWebDriver().switchTo().window(tabHandle);
 
             // kembalikan nilai result
             return result;
@@ -81,10 +80,9 @@ public class BrowserHelper {
      */
     public static void OpenBrowser(String url) {
         try {
-            WebDriver driver = DriverHelper.GetWebDriver();
             if (url != null && !url.equalsIgnoreCase("")) {
-                driver.manage().window().maximize();
-                driver.get(url);
+                DriverHelper.GetWebDriver().manage().window().maximize();
+                DriverHelper.GetWebDriver().get(url);
             }
         } catch (Exception e) {
             new TellMeWhy("e", TellMeWhy.getTraceInfo(Thread.currentThread().getStackTrace()), TellMeWhy.UNABLE_TO + "Open Browser :" + e.getMessage());
@@ -102,11 +100,10 @@ public class BrowserHelper {
      */
     public static void CreateNewTab(String url) {
         try {
-            WebDriver driver = DriverHelper.GetWebDriver();
             if (url != null && !url.equalsIgnoreCase("")) {
-                driver.manage().window().maximize();
-                driver.switchTo().newWindow(WindowType.TAB);
-                driver.navigate().to(url);
+                DriverHelper.GetWebDriver().manage().window().maximize();
+                DriverHelper.GetWebDriver().switchTo().newWindow(WindowType.TAB);
+                DriverHelper.GetWebDriver().navigate().to(url);
             }
         } catch (Exception e) {
             new TellMeWhy("e", TellMeWhy.getTraceInfo(Thread.currentThread().getStackTrace()), TellMeWhy.UNABLE_TO + "New Tab Browser :" + e.getMessage());
@@ -124,8 +121,7 @@ public class BrowserHelper {
      */
     public static void NavigateToUrl(String url) {
         try {
-            WebDriver driver = DriverHelper.GetWebDriver();
-            driver.navigate().to(url);
+            DriverHelper.GetWebDriver().navigate().to(url);
         } catch (Exception e) {
             new TellMeWhy("e", TellMeWhy.getTraceInfo(Thread.currentThread().getStackTrace()), TellMeWhy.UNABLE_TO + "Navigate to Url :" + e.getMessage());
         }
@@ -138,8 +134,7 @@ public class BrowserHelper {
      * @since 1.3
      */
     public static void RefreshPage() {
-        WebDriver driver = DriverHelper.GetWebDriver();
-        driver.navigate().refresh();
+        DriverHelper.GetWebDriver().navigate().refresh();
     }
 
     /**
