@@ -7,10 +7,7 @@ import javax.imageio.ImageIO;
 import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.IOException;
-import java.time.Duration;
 import org.openqa.selenium.support.ui.ExpectedConditions;
-import org.openqa.selenium.support.ui.WebDriverWait;
-import com.coedotzmagic.qatools.failurehandling.FailureHandlingHelper;
 import com.coedotzmagic.qatools.integration.ImprovImgCaptcha;
 import com.coedotzmagic.qatools.failurehandling.TellMeWhy;
 
@@ -47,11 +44,8 @@ public class CaptchaBreaker {
      * @since 1.1
      */
     public static void CaptchaAutomation(String xpathCaptchaElement, String idElementInput) {
-        WebDriver driver = DriverHelper.GetWebDriver();
-        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(FailureHandlingHelper.GetTimeoutWait()));
         try {
-            assert driver != null;
-            WebElement captchaImage = wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath(xpathCaptchaElement)));
+            WebElement captchaImage = DriverHelper.GetDriverWait().until(ExpectedConditions.visibilityOfElementLocated(By.xpath(xpathCaptchaElement)));
             ElementHelper.currentElement = captchaImage;
 
             File tessDataPath = new File("tessdata");
