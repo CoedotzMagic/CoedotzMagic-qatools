@@ -1,13 +1,10 @@
 package com.coedotzmagic.qatools.util;
 
 import java.io.File;
-import java.time.Duration;
+import java.util.List;
 import org.apache.commons.io.FileUtils;
 import org.openqa.selenium.*;
-import org.openqa.selenium.support.ui.ExpectedConditions;
-import org.openqa.selenium.support.ui.WebDriverWait;
 import com.coedotzmagic.qatools.integration.ScreenRecordingHelper;
-import com.coedotzmagic.qatools.failurehandling.FailureHandlingHelper;
 import com.coedotzmagic.qatools.failurehandling.TellMeWhy;
 import static com.coedotzmagic.qatools.integration.ScreenRecordingHelper.USER_DIR;
 
@@ -47,7 +44,6 @@ public class CaptureEvidence {
      * @since 1.0
      */
     public static void TakeScreenshot(String folderName) {
-        WebDriver driver = DriverHelper.GetWebDriver();
         String nameMasterTestcase;
         String targetFolder = null;
         String pathFolderScreenshot = System.getProperty(USER_DIR) + File.separator + "Screenshot";
@@ -69,7 +65,7 @@ public class CaptureEvidence {
 
         String title = "Screenshot ";
         File scrFile;
-        scrFile = ((TakesScreenshot)driver).getScreenshotAs(OutputType.FILE);
+        scrFile = ((TakesScreenshot)DriverHelper.GetWebDriver()).getScreenshotAs(OutputType.FILE);
         try {
             if (folderName != null) {
                 FileUtils.copyFile(scrFile, new File("Screenshot/" + targetFolder + title + " - " + timestamp + ".jpg"));
@@ -92,16 +88,14 @@ public class CaptureEvidence {
      * @since 1.1
      */
     public static void TakeScreenshotSpecificPath(String folderName, String xpath) {
-        WebDriver driver = DriverHelper.GetWebDriver();
-        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(FailureHandlingHelper.GetTimeoutWait()));
-        try {
-            WebElement element = wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath(xpath)));
-            ElementHelper.currentElement = element;
-            InteractionsAndKeys.ScrollToElement(element);
-            TakeScreenshot(folderName);
-        } catch (Exception e) {
-            TellMeWhy.getPrintMsgErrActive(e);
-            new TellMeWhy("e", TellMeWhy.getTraceInfo(Thread.currentThread().getStackTrace()), TellMeWhy.UNABLE_TO + "Screenshot this page :" + e.getMessage());
+        WebElement elSkrinsut  = ElementHelper.checkElementsAvailable(List.of(By.xpath(xpath)));
+        if (elSkrinsut == null) {
+            new TellMeWhy("e", TellMeWhy.getTraceInfo(Thread.currentThread().getStackTrace()), TellMeWhy.UNABLE_TO + "Screenshot this page");
+            return;
         }
+
+        ElementHelper.currentElement = elSkrinsut;
+        InteractionsAndKeys.ScrollToElement(elSkrinsut);
+        TakeScreenshot(folderName);
     }
 }
