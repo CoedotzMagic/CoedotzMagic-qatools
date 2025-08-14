@@ -44,9 +44,7 @@ public class WebServices {
      * <b>SetAuthBaerer</b>
      * used to set Auth Baerer
      *
-     * <br><br>
-     *
-     * @param value
+     * @param value value of auth bearer
      *
      * @since 1.4.1
      */
@@ -59,9 +57,7 @@ public class WebServices {
      * <b>SetAuthBasic</b>
      * used to set Auth Basic
      *
-     * <br><br>
-     *
-     * @param value
+     * @param value value of basic auth
      *
      * @since 1.4.1
      */
@@ -74,10 +70,8 @@ public class WebServices {
      * <b>SetAuthApiIdKey</b>
      * used to set Auth Api ID and Api Key
      *
-     * <br><br>
-     *
-     * @param valueId
-     * @param valueKey
+     * @param valueId value of api id
+     * @param valueKey value of api key
      *
      * @since 1.4.1
      */
@@ -91,11 +85,9 @@ public class WebServices {
      * <b>HitApi</b>
      * used to make API calls
      *
-     * <br><br>
-     *
-     * @param urlTarget
-     * @param method
-     * @param payloadBody
+     * @param urlTarget api url
+     * @param method POST or GET
+     * @param payloadBody body content
      *
      * @since 1.4.1
      */
@@ -172,10 +164,8 @@ public class WebServices {
      * <b>HitApi</b>
      * used to make API calls without data
      *
-     * <br><br>
-     *
-     * @param urlTarget
-     * @param method
+     * @param urlTarget api url
+     * @param method POST or GET
      *
      * @since 1.4.1
      */
@@ -187,7 +177,7 @@ public class WebServices {
      * <b>getResponseCode</b>
      * used getResponseCode after call HitApi
      *
-     * <br><br>
+     * @return returns a text value in the form of a response code
      *
      * @since 1.4.1
      */
@@ -206,10 +196,9 @@ public class WebServices {
      * <b>getResponseMessage</b>
      * used getResponseMessage after call HitApi with specific rootJsonObj and keyJsonObject
      *
-     * <br><br>
-     *
-     * @param rootJsonObj
-     * @param keyJsonObj
+     * @param rootJsonObj root json object
+     * @param keyJsonObj key json object
+     * @return returns a text value in the form of a response message
      *
      * @since 1.4.1
      */
@@ -253,7 +242,7 @@ public class WebServices {
      * <b>getResponseMessage</b>
      * used getResponseMessage after call HitApi
      *
-     * <br><br>
+     * @return returns a text value in the form of a response message
      *
      * @since 1.4.1
      */
@@ -265,9 +254,8 @@ public class WebServices {
      * <b>getResponseMessage</b>
      * used getResponseMessage after call HitApi with specific keyJsonObj
      *
-     * <br><br>
-     *
-     * @param keyJsonObj
+     * @param keyJsonObj key json object
+     * @return returns a text value in the form of a response message
      *
      * @since 1.4.1
      */
@@ -279,9 +267,7 @@ public class WebServices {
      * <b>setTimeoutConnection</b>
      * used Set Timeout Connection when doing HitApi()
      *
-     * <br><br>
-     *
-     * @param seconds
+     * @param seconds desired time (in seconds) for api hit response timeout
      *
      * @since 1.4.1
      */

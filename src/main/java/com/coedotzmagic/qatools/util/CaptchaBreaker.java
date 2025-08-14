@@ -1,20 +1,18 @@
 package com.coedotzmagic.qatools.util;
 
-import com.coedotzmagic.qatools.failurehandling.FailureHandlingHelper;
 import org.apache.commons.io.FileUtils;
 import org.openqa.selenium.*;
-
 import net.sourceforge.tess4j.Tesseract;
 import javax.imageio.ImageIO;
 import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.IOException;
 import java.time.Duration;
-
-import com.coedotzmagic.qatools.integration.ImprovImgCaptcha;
-import com.coedotzmagic.qatools.failurehandling.TellMeWhy;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
+import com.coedotzmagic.qatools.failurehandling.FailureHandlingHelper;
+import com.coedotzmagic.qatools.integration.ImprovImgCaptcha;
+import com.coedotzmagic.qatools.failurehandling.TellMeWhy;
 
 /*
  * write by Coedotz
@@ -27,9 +25,7 @@ public class CaptchaBreaker {
      * <b>CaptchaManual()</b>
      * used to handle captcha in manual
      *
-     * <br><br>
-     *
-     * @param timeout
+     * @param timeout time to waiting in second
      *
      * @since 1.1
      */
@@ -45,10 +41,8 @@ public class CaptchaBreaker {
      * <b>CaptchaAutomation()</b>
      * used to handle captcha in self action / automatic
      *
-     * <br><br>
-     *
-     * @param idElementInput
-     * @param xpathCaptchaElement
+     * @param idElementInput The element ID on the page (ID, name or class) can be seen in inspect element
+     * @param xpathCaptchaElement navigation xpath to the component section
      *
      * @since 1.1
      */
