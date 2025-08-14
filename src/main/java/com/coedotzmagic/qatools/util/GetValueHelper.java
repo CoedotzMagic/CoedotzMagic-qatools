@@ -59,32 +59,6 @@ public class GetValueHelper {
     }
 
     /**
-     * <b>getValueElement()</b>
-     * used to get value text from element
-     *
-     * @param locators navigation xpath to the component section
-     * @return value text from element in string
-     *
-     * @since 2.0
-     */
-    public static String getValueElement(List<By> locators) {
-        return ElementHelper.getValueElement(locators);
-    }
-
-    /**
-     * <b>getTextElement()</b>
-     * used to get value text from element
-     *
-     * @param locators navigation xpath to the component section
-     * @return value text from element in string
-     *
-     * @since 2.0
-     */
-    public static String getTextElement(List<By> locators) {
-        return ElementHelper.getTextElement(locators);
-    }
-
-    /**
      * <b>getTitlePage()</b>
      * used to get the page title
      *
@@ -112,6 +86,8 @@ public class GetValueHelper {
      * <b>getValueInputField()</b>
      * used to get the value input field
      *
+     * @param idInputField id input field in inspect element
+     *
      * @return value input field
      * @since 1.5.1
      */
@@ -123,11 +99,38 @@ public class GetValueHelper {
      * <b>getValueTextArea()</b>
      * used to get the value text area
      *
+     * @param idTextArea id text area in inspect element
      * @return value text area
      * @since 1.5.1
      */
     public static String getValueTextArea(String idTextArea) {
         return getValueElement(List.of(By.xpath("//textarea[contains(@id, '" + idTextArea + "')]")));
+    }
+
+    /**
+     * <b>getValueElement()</b>
+     * used to get value text from element
+     *
+     * @param locators navigation xpath to the component section
+     * @return value text from element in string
+     *
+     * @since 2.0
+     */
+    public static String getValueElement(List<By> locators) {
+        return ElementHelper.getValueElement(locators);
+    }
+
+    /**
+     * <b>getTextElement()</b>
+     * used to get value text from element
+     *
+     * @param locators navigation xpath to the component section
+     * @return value text from element in string
+     *
+     * @since 2.0
+     */
+    public static String getTextElement(List<By> locators) {
+        return ElementHelper.getTextElement(locators);
     }
 
 }

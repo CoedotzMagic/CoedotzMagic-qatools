@@ -35,6 +35,7 @@ public class DriverHelper {
      * <b>GetWebDriver()</b>
      * used to get the web driver used
      *
+     * @return Web Driver
      * @since 1.1
      */
     public static WebDriver GetWebDriver() {

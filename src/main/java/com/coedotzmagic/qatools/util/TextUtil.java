@@ -75,6 +75,8 @@ public class TextUtil {
      * used to copy text to browser external clipboard
      * usually used to handle CTRL+F on chrome or dialog chooser
      *
+     * @param text desired text for copy to clipboard
+     *
      * @since 1.0
      */
     public static void copyToClipboard(String text) {
@@ -149,6 +151,7 @@ public class TextUtil {
      * <b>CapitalizedString()</b>
      * used to make text capitalized
      *
+     * @param value desired value to make text capitalized
      * @return text capitalized, like coedotz = Coedotz
      *
      * @since 1.4.0
@@ -166,6 +169,7 @@ public class TextUtil {
      * <b>CamelCaseString()</b>
      * used to make text camel case
      *
+     * @param value desired value to make text capitalized
      * @return text capitalized, like coedotz magic = Coedotz Magic
      *
      * @since 1.4.0
