@@ -157,7 +157,7 @@ public class BrowserHelper {
      * <b>NavigateBack()</b>
      * is used navigate back in browser
      *
-     * @since 2.0.0
+     * @since 2.0
      */
     public static void NavigateBack() {
         DriverHelper.GetWebDriver().navigate().back();
@@ -167,7 +167,7 @@ public class BrowserHelper {
      * <b>NavigateForward()</b>
      * is used navigate forward in browser
      *
-     * @since 2.0.0
+     * @since 2.0
      */
     public static void NavigateForward() {
         DriverHelper.GetWebDriver().navigate().forward();
