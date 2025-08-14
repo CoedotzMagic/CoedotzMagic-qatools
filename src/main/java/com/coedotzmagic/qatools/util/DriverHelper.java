@@ -1,11 +1,15 @@
 package com.coedotzmagic.qatools.util;
 
+import com.coedotzmagic.qatools.failurehandling.FailureHandlingHelper;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.edge.EdgeDriver;
 import org.openqa.selenium.firefox.FirefoxDriver;
 import org.openqa.selenium.ie.InternetExplorerDriver;
 import org.openqa.selenium.safari.SafariDriver;
+import org.openqa.selenium.support.ui.WebDriverWait;
+
+import java.time.Duration;
 
 /*
  * write by Coedotz
@@ -67,6 +71,17 @@ public class DriverHelper {
             }
             driver = driverFromUS;
         }
+    }
+
+    /**
+     * <b>WebDriverWait()</b>
+     * used to get the web driver wait
+     *
+     * @return web driver wait
+     * @since 2.0
+     */
+    public static WebDriverWait GetDriverWait() {
+        return new WebDriverWait(GetWebDriver(), Duration.ofSeconds(FailureHandlingHelper.GetTimeoutWait()));
     }
 
 }
