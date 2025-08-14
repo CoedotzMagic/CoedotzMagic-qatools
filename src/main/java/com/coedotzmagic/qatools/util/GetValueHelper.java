@@ -1,13 +1,10 @@
 package com.coedotzmagic.qatools.util;
 
-import java.time.Duration;
+import java.util.List;
 import org.openqa.selenium.By;
-import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
-import org.openqa.selenium.support.ui.WebDriverWait;
 import com.coedotzmagic.qatools.failurehandling.TellMeWhy;
-import com.coedotzmagic.qatools.failurehandling.FailureHandlingHelper;
 
 /*
  * write by Coedotz
@@ -15,7 +12,6 @@ import com.coedotzmagic.qatools.failurehandling.FailureHandlingHelper;
  */
 
 public class GetValueHelper {
-    private static WebElement element;
 
     /**
      * <b>getTextElement()</b>
@@ -26,15 +22,13 @@ public class GetValueHelper {
      * @return text from element
      *
      * @since 1.1
+     * @deprecated
      */
     public static String getTextElement(String xpath) {
         try {
-            WebDriver driver = DriverHelper.GetWebDriver();
-            WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(FailureHandlingHelper.GetTimeoutWait()));
-            assert driver != null;
-            element = wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath(xpath)));
-            ElementHelper.currentElement = element;
-            return element.getText();
+            WebElement elText = DriverHelper.GetDriverWait().until(ExpectedConditions.visibilityOfElementLocated(By.xpath(xpath)));
+            ElementHelper.currentElement = elText;
+            return elText.getText();
         } catch (Exception e) {
             TellMeWhy.getPrintMsgErrActive(e);
             new TellMeWhy("e", TellMeWhy.getTraceInfo(Thread.currentThread().getStackTrace()), TellMeWhy.NOT_FOUND_ELEMENT);
@@ -50,20 +44,44 @@ public class GetValueHelper {
      * @return value from element
      *
      * @since 1.1
+     * @deprecated
      */
     public static String getValueElement(String xpath) {
         try {
-            WebDriver driver = DriverHelper.GetWebDriver();
-            WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(FailureHandlingHelper.GetTimeoutWait()));
-            assert driver != null;
-            element = wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath(xpath)));
-            ElementHelper.currentElement = element;
-            return element.getDomProperty("value");
+            WebElement elValue = DriverHelper.GetDriverWait().until(ExpectedConditions.visibilityOfElementLocated(By.xpath(xpath)));
+            ElementHelper.currentElement = elValue;
+            return elValue.getDomProperty("value");
         } catch (Exception e) {
             TellMeWhy.getPrintMsgErrActive(e);
             new TellMeWhy("e", TellMeWhy.getTraceInfo(Thread.currentThread().getStackTrace()), TellMeWhy.NOT_FOUND_ELEMENT);
             return "";
         }
+    }
+
+    /**
+     * <b>getValueElement()</b>
+     * used to get value text from element
+     *
+     * @param locators navigation xpath to the component section
+     * @return value text from element in string
+     *
+     * @since 2.0
+     */
+    public static String getValueElement(List<By> locators) {
+        return ElementHelper.getValueElement(locators);
+    }
+
+    /**
+     * <b>getTextElement()</b>
+     * used to get value text from element
+     *
+     * @param locators navigation xpath to the component section
+     * @return value text from element in string
+     *
+     * @since 2.0
+     */
+    public static String getTextElement(List<By> locators) {
+        return ElementHelper.getTextElement(locators);
     }
 
     /**
@@ -75,9 +93,7 @@ public class GetValueHelper {
      * @since 1.1
      */
     public static String getTitlePage() {
-        WebDriver driver = DriverHelper.GetWebDriver();
-        assert driver != null;
-        return driver.getTitle();
+        return DriverHelper.GetWebDriver().getTitle();
     }
 
     /**
@@ -89,21 +105,18 @@ public class GetValueHelper {
      * @since 1.3.2
      */
     public static String getCurrentUrlPage() {
-        WebDriver driver = DriverHelper.GetWebDriver();
-        assert driver != null;
-        return driver.getCurrentUrl();
+        return DriverHelper.GetWebDriver().getCurrentUrl();
     }
 
     /**
      * <b>getValueInputField()</b>
      * used to get the value input field
      *
-     * @return value inputfield
-     *
+     * @return value input field
      * @since 1.5.1
      */
     public static String getValueInputField(String idInputField) {
-        return GetValueHelper.getValueElement("//input[contains(@id, '" + idInputField + "')]");
+        return getValueElement(List.of(By.xpath("//input[contains(@id, '" + idInputField + "')]")));
     }
 
     /**
@@ -111,11 +124,10 @@ public class GetValueHelper {
      * used to get the value text area
      *
      * @return value text area
-     *
      * @since 1.5.1
      */
     public static String getValueTextArea(String idTextArea) {
-        return GetValueHelper.getValueElement("//textarea[contains(@id, '" + idTextArea + "')]");
+        return getValueElement(List.of(By.xpath("//textarea[contains(@id, '" + idTextArea + "')]")));
     }
 
 }
