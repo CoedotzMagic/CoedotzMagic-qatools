@@ -26,12 +26,16 @@ public class TellMeWhy {
     public static final String NOT_FOUND_ELEMENT = "Ahhh, unable located element what you want, sorry.";
     public static final String NOT_FOUND_DROPDOWN_VALUE = "The Value in Dropdown not found, please insert value which is in the dropdown. Your input is: ";
     public static final String NOT_FOUND_OCR_TESSDATA = "'tessdata' folder is not in this root project! Put 'tessdata' folder into this root project and can be downloaded from: https://github.com/CoedotzMagic/tessdata";
+    public static final String NOT_FOUND_UPLOADAREA = "Upload Area not found in this page!";
+    public static final String NOT_FOUND_CHECKBOX_VALUE = "The Checkbox or Value in Checkbox not found, please insert value which is in the Checkbox. Your input is (if have input): ";
+    public static final String NOT_FOUND_RADIO_VALUE = "The Value in Radio not found, please insert value which is in the Radio. Your input is: ";
     public static final String FAILED_READ_EXCEL = "Could not read the Excel sheet : ";
     public static final String FAILED_TO_VERIFY = "Failed to Verify, Expect value: ";
     public static final String FAILED_TO_HITAPI = "Failed to HitApi or Connection Timeout, Please Try Again...";
     public static final String FAILED_TO_GETVALUE_HITAPI = "Failed to get Response Message / Code API or maybe null, Please Try Again...";
     public static final String FAILED_TO_READWRITE_IMG = "Failed to Read/Write Image. ";
     public static final String FAILED_TO_KILL_PROCESS = "Failed to Kill Process WebDriver, please try again... msg: . ";
+    public static final String EMPTY_FILEPATH = "File path cannot empty!";
     public static final String SKIP_FAILURE = "Failed to execute this section. We skip this section...";
     public static final String ERROR_OCR = "Error during OCR: ";
     public static final String STOP_AUTOMATION = "Automation stopped because problem...";
