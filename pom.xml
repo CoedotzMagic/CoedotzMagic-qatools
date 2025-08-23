@@ -170,6 +170,12 @@
     </build>
 
     <dependencies>
+        <!-- https://mvnrepository.com/artifact/com.coedotzmagic.killwebdriver/CoedotzMagic-KillWebDriver -->
+        <dependency>
+            <groupId>com.coedotzmagic.killwebdriver</groupId>
+            <artifactId>CoedotzMagic-KillWebDriver</artifactId>
+            <version>1.0</version>
+        </dependency>
         <!-- https://mvnrepository.com/artifact/org.seleniumhq.selenium/selenium-java -->
         <dependency>
             <groupId>org.seleniumhq.selenium</groupId>
