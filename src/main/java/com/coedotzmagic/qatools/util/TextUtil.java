@@ -113,7 +113,7 @@ public class TextUtil {
      * @param text The text to be entered.
      *
      * @since 1.1
-     * @deprecated move to package components class InputField with better & safe operation
+     * @deprecated move to package components class InputField with better and safe operation
      */
     public static void InputTextField(String id, String text) {
         try {
@@ -134,7 +134,7 @@ public class TextUtil {
      * @param id the id of the input element (id, name or class) can be seen in inspect element
      *
      * @since 1.2
-     * @deprecated move to package components class InputField with better & safe operation
+     * @deprecated move to package components class InputField with better and safe operation
      */
     public static void ClearInputfield (String id) {
         try {

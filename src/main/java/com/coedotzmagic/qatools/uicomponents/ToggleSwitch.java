@@ -75,7 +75,7 @@ public class ToggleSwitch {
     }
 
     /**
-     * <br>ClickAvailableToggleSwitch()</b>
+     * <b>ClickAvailableToggleSwitch()</b>
      * Try clicking the first available toggle switch from list of XPaths.
      *
      * @param locators list of xpath locators

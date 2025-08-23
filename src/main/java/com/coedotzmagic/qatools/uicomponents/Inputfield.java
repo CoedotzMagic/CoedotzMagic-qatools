@@ -138,6 +138,7 @@ public class Inputfield {
      * used to get the value input field
      *
      * @param idElement id element input
+     * @return String value text input field
      *
      * @since 2.0
      */
@@ -150,6 +151,7 @@ public class Inputfield {
      * used to get the value text area
      *
      * @param idElement id element input
+     * @return String value text area
      *
      * @since 2.0
      */
@@ -158,7 +160,7 @@ public class Inputfield {
     }
 
     /**
-     * <br>InputAvailableElement()</b>
+     * <b>InputAvailableElement()</b>
      * Try input the first available element from list of XPaths.
      *
      * @param locators list of xpath locators

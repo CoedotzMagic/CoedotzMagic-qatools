@@ -20,6 +20,7 @@ public class BrowserHelper {
      * if active it will return the value "Tab Found" if not "Tab Not Found"
      *
      * @param targetUrl desired url
+     * @return result, if true are have tab active, if false, tab not active/found
      *
      * @since 1.0
      */

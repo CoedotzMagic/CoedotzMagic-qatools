@@ -121,7 +121,7 @@ public class ElementHelper {
     }
 
     /**
-     * <br>clickElementsAvailable()</b>
+     * <b>clickElementsAvailable()</b>
      * Try clicking the first available element from list of XPaths.
      *
      * @param locators list of xpath locators
@@ -134,7 +134,7 @@ public class ElementHelper {
     }
 
     /**
-     * <br>inputElementsAvailable()</b>
+     * <b>inputElementsAvailable()</b>
      * Try input the first available element from list of XPaths.
      *
      * @param locators list of xpath locators
@@ -148,7 +148,7 @@ public class ElementHelper {
     }
 
     /**
-     * <br>checkElementsAvailable()</b>
+     * <b>checkElementsAvailable()</b>
      * Try checking the first available element from list of XPaths.
      *
      * @param locators list of xpath locators
@@ -226,7 +226,7 @@ public class ElementHelper {
     }
 
     /**
-     * <br>getTextValueElementsAvailable()</b>
+     * <b>getTextValueElementsAvailable()</b>
      * Try get text or value the first available element from list of XPaths.
      *
      * @param isGetValue if true, get value by getDomAttribute of false, get value by getText()
@@ -241,7 +241,7 @@ public class ElementHelper {
     }
 
     /**
-     * <br>getElementsAvailable()</b>
+     * <b>getElementsAvailable()</b>
      * Try get elements the first available element from list of XPaths.
      *
      * @param type type of output element by attribute (id, class or name)
@@ -258,7 +258,7 @@ public class ElementHelper {
     }
 
     /**
-     * <br>PerformElementsAvailable()</b>
+     * <b>PerformElementsAvailable()</b>
      * Try to perform (input/clicked) the first available element from list of XPaths.
      *
      * @param locators list of xpath locators

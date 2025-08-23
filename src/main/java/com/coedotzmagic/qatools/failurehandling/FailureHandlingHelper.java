@@ -40,6 +40,7 @@ public class FailureHandlingHelper {
      * <b>GetTimeoutWait()</b>
      * Used to get timeout when waiting time for WebDriverWait
      *
+     * @return int timeout wait
      * @since 1.2
      */
     public static int GetTimeoutWait() {

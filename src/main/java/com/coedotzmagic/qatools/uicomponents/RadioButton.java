@@ -32,7 +32,7 @@ public class RadioButton {
     }
 
     /**
-     * <br>ClickAvailableRadio()</b>
+     * <b>ClickAvailableRadio()</b>
      * Try clicking the first available radio from list of XPaths.
      *
      * @param locators list of xpath locators

@@ -54,6 +54,7 @@ public class ButtonFunction {
      * Clicks any element using custom XPath.
      *
      * @param xpath XPath of the element
+     * @param useYourException if true, this method not use exception, if false, this method will use default exception
      *
      * @since 2.0
      */
