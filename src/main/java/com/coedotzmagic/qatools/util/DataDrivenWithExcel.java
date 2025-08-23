@@ -1,12 +1,8 @@
 package com.coedotzmagic.qatools.util;
 
-import java.io.FileInputStream;
-import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import org.apache.poi.ss.usermodel.*;
-import org.apache.poi.xssf.usermodel.XSSFWorkbook;
+import com.coedotzmagic.drivebydataxcel.DriveByDataXCel;
 import com.coedotzmagic.qatools.failurehandling.TellMeWhy;
 
 /*
@@ -18,7 +14,7 @@ public class DataDrivenWithExcel {
 
     /**
      * <b>readTestDataFromExcel</b>
-     * used to read data and contents from excel files
+     * used to read data and contents from Excel files
      *
      * @param filePath file path directory target excel
      * @param sheetName sheet name in excel
@@ -27,46 +23,13 @@ public class DataDrivenWithExcel {
      * @since 1.1
      */
     public static List<Map<String, String>> readTestDataFromExcel(String filePath, String sheetName) {
-        try {
-            FileInputStream fis = new FileInputStream(filePath);
-            Workbook workbook = new XSSFWorkbook(fis);
-            Sheet sheet = workbook.getSheet(sheetName);
-
-            int rowCount = sheet.getLastRowNum();
-            int colCount = sheet.getRow(0).getLastCellNum();
-
-            List<Map<String, String>> data = new ArrayList<>();
-
-            // Membaca header dari row pertama
-            Row headerRow = sheet.getRow(0);
-            String[] headers = new String[colCount];
-            for (int j = 0; j < colCount; j++) {
-                headers[j] = headerRow.getCell(j).toString().trim();
-            }
-
-            // Membaca data dari baris berikutnya
-            for (int i = 1; i <= rowCount; i++) {
-                Row dataRow = sheet.getRow(i);
-                Map<String, String> rowMap = new HashMap<>();
-
-                for (int j = 0; j < colCount; j++) {
-                    String key = headers[j];
-                    String value = dataRow.getCell(j).toString().trim();
-                    rowMap.put(key, value);
-                }
-
-                data.add(rowMap);
-            }
-
-            workbook.close();
-            fis.close();
-
-            return data;
-        } catch (Exception e) {
-            TellMeWhy.getPrintMsgErrActive(e);
-            new TellMeWhy("e", TellMeWhy.getTraceInfo(Thread.currentThread().getStackTrace()), TellMeWhy.FAILED_READ_EXCEL + e.getMessage());
+        List<Map<String, String>> data = DriveByDataXCel.readTestDataFromExcel(filePath, sheetName);
+        if (data == null) {
+            new TellMeWhy("e", TellMeWhy.getTraceInfo(Thread.currentThread().getStackTrace()), TellMeWhy.FAILED_READ_EXCEL);
             return null;
         }
+
+        return data;
     }
 
 }
