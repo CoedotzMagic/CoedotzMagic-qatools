@@ -40,7 +40,7 @@ public class Checkbox {
     }
 
     /**
-     * <br>ClickAvailableCheckbox()</b>
+     * <b>ClickAvailableCheckbox()</b>
      * Try clicking the first available checkbox from list of XPaths.
      *
      * @param locators list of xpath locators

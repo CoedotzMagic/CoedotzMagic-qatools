@@ -91,7 +91,7 @@ public class Button extends ButtonFunction {
     }
 
     /**
-     * <br>clickElementsAvailable()</b>
+     * <b>clickElementsAvailable()</b>
      * Try clicking the first available element from list of XPaths.
      *
      * @param locators list of xpath locators
